@@ -23,4 +23,11 @@ public class LeagueServiceImpl implements LeagueService
     {
         return leagueRepository.findAll();
     }
+
+    @Override
+    public void deleteById(Long id)
+    {
+        leagueRepository.deleteById(id);
+    }
+
 }

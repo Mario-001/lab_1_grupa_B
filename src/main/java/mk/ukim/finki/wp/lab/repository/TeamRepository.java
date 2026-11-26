@@ -11,4 +11,5 @@ public interface TeamRepository
     Optional<Team> findById(Long id);
     Team save(Team team);
     void deleteById( Long id );
+    void deleteByLeagueId( Long id );
 }

@@ -9,4 +9,5 @@ public interface LeagueRepository
 {
     List<League> findAll();
     Optional<League> findById(Long id);
+    void deleteById( Long id );
 }

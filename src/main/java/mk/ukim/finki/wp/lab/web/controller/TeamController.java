@@ -107,6 +107,15 @@ public class TeamController
         return "redirect:/teams";
     }
 
+    @PostMapping("/deleteByLeague/{leagueId}")
+    public String deleteTeamByLeague(@PathVariable Long leagueId)
+    {
+        teamService.deleteByLeagueId(leagueId);
+        leagueService.deleteById(leagueId);
+
+        return "redirect:/leagues";
+    }
+
     @PostMapping("/delete/{id}")
     public String deleteTeam(@PathVariable Long id)
     {

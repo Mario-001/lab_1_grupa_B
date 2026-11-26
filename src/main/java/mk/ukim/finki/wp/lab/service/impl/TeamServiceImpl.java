@@ -130,4 +130,10 @@ public class TeamServiceImpl implements TeamService
 
         return teamRepository.save(team);
     }
+
+    @Override
+    public void deleteByLeagueId(Long id)
+    {
+        teamRepository.deleteByLeagueId(id);
+    }
 }

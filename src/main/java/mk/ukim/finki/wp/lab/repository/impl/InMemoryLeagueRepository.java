@@ -24,4 +24,10 @@ public class InMemoryLeagueRepository implements LeagueRepository
         return DataHolder.leagues.stream().filter( l -> l.getId().equals(id) )
                 .findFirst();
     }
+
+    @Override
+    public void deleteById(Long id)
+    {
+        DataHolder.leagues.removeIf( l -> l.getId().equals(id) );
+    }
 }

@@ -14,4 +14,6 @@ public interface TeamService
     void deleteById( Long id );
     Team create(String name, String city, Long leagueId);
     Team update(Long id, String name, String city, Long leagueId);
+    void deleteByLeagueId( Long id );
+
 }
