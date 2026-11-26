@@ -15,7 +15,7 @@ import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 
 import java.io.IOException;
 
-@WebServlet( name = "PlayerServlet", urlPatterns = "/players")
+@WebServlet( name = "PlayerServlet", urlPatterns = "/servlet/players")
 public class PlayerServlet extends HttpServlet
 {
     public final PlayerService playerService;
@@ -44,7 +44,7 @@ public class PlayerServlet extends HttpServlet
 
         if( teamId == null || teamId.isEmpty() )
         {
-            resp.sendRedirect("/teams");
+            resp.sendRedirect("/servlet/teams");
             return;
         }
 

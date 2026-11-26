@@ -12,6 +12,27 @@
         h1 {
             color: #333;
         }
+        table
+        {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+        table, th, td
+        {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        form
+        {
+            display: inline;
+        }
+        .error
+        {
+            color: red;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -19,8 +40,44 @@
     <h1>Welcome to the Team Manager</h1>
 </header>
 <main>
+
+    <div th:if="${errorMessage}" class="error">
+        <p th:text="${errorMessage}"></p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Team name</th>
+                <th>Team City</th>
+                <th>Team League</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="team : ${teams}">
+                <td th:text="${team.name}"></td>
+                <td th:text="${team.city}"></td>
+                <td th:text="${team.league.name}"></td>
+                <td>
+                    <a th:href="@{/teams/team-form/{teamId}(teamId = ${team.getId()})}">Edit</a>
+
+                    <form method="POST" th:action="@{/teams/delete/{id}(id = ${team.getId()})}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a th:href="@{/teams/team-form}">add a team</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
     <h2>Choose a team:</h2>
-    <form action="/players" method="GET">
+    <form action="/players" method="GET" id="selectTeamForm">
 
         <!-- Display radio buttons for each team,
              the value should be the team id
@@ -33,15 +90,14 @@
 
             <label th:for="'team_' + ${team.getId()}"
                    th:text="'Name: ' + ${team.getName()} + ', City: '
-                   + ${team.getCity()} + ', Players: ' + ${team.getPlayers().size()} "></label>
+                   + ${team.getCity()} + ', Players: ' + ${team.getPlayers().size()} +
+                   ', League: ' + ${team.getLeague().name} "></label>
 
             <br>
 
         </th:block>
 
-        <input type="submit" value="Submit">
-        <input type="submit" value="Delete Team"
-               formaction="/teams/delete" formmethod="POST">
+        <input type="submit" value="Submit" form="selectTeamForm">
 
     </form>
 </main>

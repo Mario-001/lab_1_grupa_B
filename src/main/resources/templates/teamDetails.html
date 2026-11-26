@@ -36,8 +36,9 @@
         <ul>
 
             <li th:each="player: ${team.getPlayers()}"
-                th:text=" ${player.getFirstName()} + ' ' + ${player.getLastName()} +' (#' + ${player.getJerseyNumber()} +
-             ', ' + ${player.getPosition()} + ')'"></li>
+                th:text="${player.getFirstName()} + ' ' + ${player.getLastName()} +
+                 ' (#' + ${player.getJerseyNumber()} +
+                 ', ' + ${player.getPosition()} + ')'"></li>
 
         </ul>
 

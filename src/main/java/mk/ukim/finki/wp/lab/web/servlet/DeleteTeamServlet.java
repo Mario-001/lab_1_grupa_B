@@ -10,7 +10,7 @@ import mk.ukim.finki.wp.lab.service.TeamService;
 
 import java.io.IOException;
 
-@WebServlet( name = "DeleteTeamServlet", urlPatterns = "/teams/delete")
+@WebServlet( name = "DeleteTeamServlet", urlPatterns = "/teams/servlet/delete")
 public class DeleteTeamServlet extends HttpServlet
 {
 
@@ -26,7 +26,7 @@ public class DeleteTeamServlet extends HttpServlet
     {
         String teamid = req.getParameter("teamId");
 
-        teamService.delete(Long.parseLong(teamid));
+        teamService.deleteById(Long.parseLong(teamid));
 
         resp.sendRedirect("/teams");
 

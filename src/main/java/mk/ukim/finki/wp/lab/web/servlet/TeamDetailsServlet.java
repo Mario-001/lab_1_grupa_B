@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-@WebServlet( name = "TeamDetailsServlet", urlPatterns = "/teamDetails")
+@WebServlet( name = "TeamDetailsServlet", urlPatterns = "/servlet/teamDetails")
 public class TeamDetailsServlet extends HttpServlet
 {
     private final TeamService teamService;
@@ -41,7 +41,7 @@ public class TeamDetailsServlet extends HttpServlet
 
         if( selected_team_id == null || selected_team_id.isEmpty() )
         {
-            resp.sendRedirect("/teams");
+            resp.sendRedirect("/servlet/teams");
             return;
         }
 
@@ -62,12 +62,12 @@ public class TeamDetailsServlet extends HttpServlet
         {
             teamService.addPlayerToTeam(Long.parseLong(selected_team_id),selected_player_id);
 
-            resp.sendRedirect("/teamDetails?teamId=" + selected_team_id);
+            resp.sendRedirect("/servlet/teamDetails?teamId=" + selected_team_id);
         }
         catch ( IllegalArgumentException e )
         {
             String ex = URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
-            resp.sendRedirect("/players?teamId=" + selected_team_id + "&errorMessage=" + ex);
+            resp.sendRedirect("/servlet/players?teamId=" + selected_team_id + "&errorMessage=" + ex);
         }
 
     }

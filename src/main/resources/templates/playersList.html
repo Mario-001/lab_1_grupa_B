@@ -46,7 +46,7 @@
     <h2>Select player:</h2>
     <form action="/teamDetails" method="POST">
         <!-- Hidden field with the selected teamId -->
-        <input type="hidden" name="teamId" th:value="${selectedTeam.getId()}">
+        <input type="hidden" name="teamId" th:value="${team.getId()}">
         <!-- Dynamically display radio buttons for each player,
              the value should be the playerId
              and the displayed text should be:
@@ -71,21 +71,28 @@
         <tr>
             <td><b>Team ID</b></td>
             <th:block>
-                <td><b th:text="${selectedTeam.getId()}"></b></td>
+                <td><b th:text="${team.getId()}"></b></td>
             </th:block>
 
         </tr>
         <tr>
             <td><b>Team Name</b></td>
             <th:block>
-                <td><b th:text="${selectedTeam.getName()}"></b></td>
+                <td><b th:text="${team.getName()}"></b></td>
             </th:block>
         </tr>
         <tr>
             <td><b>City</b></td>
             <th:block>
-                <td><b th:text="${selectedTeam.getCity()}"></b></td>
+                <td><b th:text="${team.getCity()}"></b></td>
             </th:block>
+        </tr>
+        <tr>
+            <td><b>League</b></td>
+            <th:block>
+                <td><b th:text="${team.getLeague().name}"></b></td>
+            </th:block>
+
         </tr>
     </table>
 </aside>

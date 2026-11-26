@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>form</title>
+
+    <style>
+        body
+        {
+            width: 400px;
+            margin:auto;
+            font-family: Arial, sans-serif;
+        }
+        label
+        {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        form
+        {
+            justify-content: center;
+        }
+        .div-form
+        {
+            margin-top: 60px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="div-form">
+
+        <h1 th:text="${team} ? 'Edit team' : 'Add a new team'"></h1>
+
+        <form method="POST" th:action="${team} ? @{/teams/edit/{teamId}(teamId = ${team.getId()})}
+         : @{/teams/add}">
+
+            <label th:for="nameInp">Team Name</label>
+            <input type="text" name="name" id="nameInp" th:value="${team?.getName()}">
+
+            <label th:for="cityInp">City</label>
+            <input type="text" name="city" id="cityInp" th:value="${team?.getCity()}">
+
+            <label th:for="leagueSel">League</label>
+            <select id="leagueSel" name="leagueId" required>
+                <option th:each="league : ${leagues}"
+                        th:text="${league.getName()}"
+                        th:value="${league.getId()}"
+                        th:selected="${team?.getLeague()?.getId() == league.getId()}"></option>
+            </select>
+
+
+            <button type="submit">Submit</button>
+            <a th:href="@{/teams}">Back</a>
+
+        </form>
+
+    </div>
+</body>
+</html>
